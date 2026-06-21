@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="拾微，记录技术、产品和日常思考。"
+      content="拾微，记录工具链、自动化、AI 协作与工程可靠性实践。"
     />
     <title>拾微</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -18,9 +18,10 @@
         <span>拾微</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
+        <a href="#system">概览</a>
         <a href="#notes">笔记</a>
         <a href="#projects">项目</a>
-        <a href="#about">关于</a>
+        <a href="#about">方法</a>
         <a href="#contact">联系</a>
       </nav>
     </header>
@@ -33,58 +34,95 @@
           alt="安静的技术工作台，笔记本电脑、纸质笔记和暖色灯光"
         />
         <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-content">
-          <p class="eyebrow">拾微</p>
-          <h1 id="hero-title">拾起微小的进步。</h1>
-          <p class="hero-copy">
-            我在这里整理技术笔记、项目经验和那些值得反复咀嚼的小想法。
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#notes">看最近笔记</a>
-            <a class="button secondary" href="#contact">联系我</a>
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">拾微 · Automation Systems</p>
+            <h1 id="hero-title">工具链、自动化与工程可靠性</h1>
+            <p class="hero-copy">
+              以个人工作流为样本，整理从本地开发、构建校验、发布验证到 AI
+              协作的工程化流程。重点不是脚本数量，而是可重复执行、失败可定位、关键步骤可人工确认。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#projects">查看工作流设计</a>
+              <a class="button secondary" href="#notes">阅读自动化笔记</a>
+            </div>
           </div>
+
+          <aside class="signal-panel" aria-label="工作流模型">
+            <div class="panel-topline">
+              <span>workflow model</span>
+              <span class="live-dot" aria-hidden="true"></span>
+            </div>
+            <pre>pipeline: local.change -> verify -> publish
+guards: lint / link / content / smoke
+rollback: file snapshot / previous commit
+ai: draft -> diff -> human gate</pre>
+            <div class="metric-grid">
+              <div class="metric-item">
+                <span>Guardrails</span>
+                <strong>Explicit</strong>
+              </div>
+              <div class="metric-item">
+                <span>Failure</span>
+                <strong>Traceable</strong>
+              </div>
+              <div class="metric-item">
+                <span>Human Gate</span>
+                <strong>Required</strong>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section class="intro section-band" aria-label="网站概览">
+      <section id="system" class="section intro" aria-label="技术范围">
         <div class="section-inner intro-grid">
           <div>
-            <p class="section-kicker">不负时光</p>
-            <h2>把零散经验沉淀成可以复用的东西。</h2>
+            <p class="section-kicker">Automation</p>
+            <h2>自动化的核心不是省步骤，而是把流程变成可描述、可验证、可恢复的系统。</h2>
           </div>
-          <p>
-            这个站点是一个新的静态主页，轻量、可维护，也方便继续扩展成博客。
-            目前先放个人介绍、项目入口和笔记索引，后续可以按主题慢慢长出来。
-          </p>
+          <div class="intro-copy">
+            <p>
+              本站整理开发环境、脚本工具、发布流程和 AI 协作方式，重点记录输入输出、
+              失败模式、验证策略、人工确认边界和后续维护成本。
+            </p>
+            <div class="chip-row">
+              <span class="chip">幂等执行</span>
+              <span class="chip">发布校验</span>
+              <span class="chip">失败可恢复</span>
+              <span class="chip">Human-in-the-loop</span>
+              <span class="chip">Codex</span>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="notes" class="section" aria-labelledby="notes-title">
         <div class="section-inner">
           <div class="section-heading">
-            <p class="section-kicker">Notes</p>
-            <h2 id="notes-title">近期会写的方向</h2>
+            <p class="section-kicker">Tool Notes</p>
+            <h2 id="notes-title">工具链与自动化的深层记录</h2>
           </div>
           <div class="note-list">
             <article class="note-item">
-              <time datetime="2026-06-21">2026.06</time>
+              <time datetime="2026-06-21">流程建模</time>
               <div>
-                <h3>工程实践</h3>
-                <p>服务稳定性、问题排查、自动化部署，以及日常开发中真正省时间的方法。</p>
+                <h3>从动作清单到状态机</h3>
+                <p>将开发、校验、发布、验证和回滚拆成明确状态，避免流程只存在于记忆里。</p>
               </div>
             </article>
             <article class="note-item">
-              <time datetime="2026-06-21">2026.06</time>
+              <time datetime="2026-06-21">失败路径</time>
               <div>
-                <h3>算法与数据结构</h3>
-                <p>用更清晰的图示和代码说明复盘算法、数据结构和常见问题。</p>
+                <h3>自动化需要设计失败出口</h3>
+                <p>记录脚本失败、网络异常、缓存未更新和权限不足时的定位信号与回退策略。</p>
               </div>
             </article>
             <article class="note-item">
-              <time datetime="2026-06-21">2026.06</time>
+              <time datetime="2026-06-21">AI 协作</time>
               <div>
-                <h3>工具与系统</h3>
-                <p>记录自己搭网站、管理服务器、使用云服务和 AI 工具的过程。</p>
+                <h3>AI 只能进入受控环节</h3>
+                <p>将 AI 放在草稿、差异分析和验证建议环节，关键提交、上传和配置变更保留人工确认。</p>
               </div>
             </article>
           </div>
@@ -94,43 +132,60 @@
       <section id="projects" class="section section-muted" aria-labelledby="projects-title">
         <div class="section-inner">
           <div class="section-heading">
-            <p class="section-kicker">Projects</p>
-            <h2 id="projects-title">可以继续扩展的入口</h2>
+            <p class="section-kicker">Workbench</p>
+            <h2 id="projects-title">围绕个人工作流维护的工具项目</h2>
           </div>
           <div class="project-grid">
             <article class="project-card">
-              <p class="project-label">Website</p>
-              <h3>个人静态站</h3>
-              <p>使用 GitHub 管理源码，腾讯云托管静态文件，适合作为长期主页。</p>
+              <p class="project-label">Workflow Map</p>
+              <h3>个人工程工作流图谱</h3>
+              <p>把需求确认、文件修改、验证、提交、发布和线上检查串成可维护流程。</p>
+              <span class="project-meta">Process / Docs</span>
             </article>
             <article class="project-card">
-              <p class="project-label">Archive</p>
-              <h3>文章整理</h3>
-              <p>把值得沉淀的经验重新编辑成结构清晰、方便回看的笔记。</p>
+              <p class="project-label">Deploy Guard</p>
+              <h3>发布完整性检查</h3>
+              <p>检查资源路径、关键文案、证书访问、缓存命中和线上 HTML 内容，降低发布漂移。</p>
+              <span class="project-meta">Static / CI</span>
             </article>
             <article class="project-card">
-              <p class="project-label">Lab</p>
-              <h3>小工具实验室</h3>
-              <p>放一些轻量工具、脚本和工作流，先静态展示，后续需要再接后端。</p>
+              <p class="project-label">AI Review Loop</p>
+              <h3>AI 辅助审查闭环</h3>
+              <p>将提示词、差异审查、测试建议和人工确认点组合成稳定协作协议。</p>
+              <span class="project-meta">AI / Review</span>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="about" class="section" aria-labelledby="about-title">
-        <div class="section-inner about-grid">
+      <section id="about" class="section method" aria-labelledby="about-title">
+        <div class="section-inner method-grid">
           <div class="section-heading">
-            <p class="section-kicker">About</p>
-            <h2 id="about-title">你好，我是拾微。</h2>
+            <p class="section-kicker">Method</p>
+            <h2 id="about-title">工具链的质量取决于边界清晰、结果可验和失败可恢复。</h2>
           </div>
-          <div class="about-copy">
-            <p>
-              我关注技术实现背后的取舍，也喜欢把踩过的坑写成可复用的笔记。
-              如果一篇记录能帮未来的自己少绕一点路，它就值得被留下。
-            </p>
-            <p>
-              拾微会持续记录技术、项目和日常思考，让零散经验慢慢长成体系。
-            </p>
+          <div class="method-list">
+            <article class="method-item">
+              <strong>model</strong>
+              <div>
+                <h3>先建模流程</h3>
+                <p>明确输入、输出、前置条件、成功信号和失败状态。</p>
+              </div>
+            </article>
+            <article class="method-item">
+              <strong>guard</strong>
+              <div>
+                <h3>再设置护栏</h3>
+                <p>在关键节点加入检查、日志、差异对比和人工确认。</p>
+              </div>
+            </article>
+            <article class="method-item">
+              <strong>recover</strong>
+              <div>
+                <h3>最后设计恢复</h3>
+                <p>保留回滚路径、历史快照和可复查的执行记录。</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -139,8 +194,8 @@
         <div class="section-inner contact-inner">
           <div>
             <p class="section-kicker">Contact</p>
-            <h2 id="contact-title">欢迎交流。</h2>
-            <p>如果你想聊技术、项目或一些具体想法，可以直接发邮件给我。</p>
+            <h2 id="contact-title">工具链与工作流交流。</h2>
+            <p>可围绕自动化流程设计、发布验证、AI 协作边界和个人工程工作台等具体问题交流。</p>
           </div>
           <a class="mail-link" href="mailto:xiaye@shaoguoqing.com">xiaye@shaoguoqing.com</a>
         </div>
