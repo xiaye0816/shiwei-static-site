@@ -28,4 +28,4 @@ python3 -m http.server 8080
 
 ## 备案
 
-页脚里的 `ICP 备案号待确认` 需要替换成腾讯云备案系统中的真实备案号，并链接到 `https://beian.miit.gov.cn/`。
+页脚备案号为 `京ICP备15039838号`，链接到 `https://beian.miit.gov.cn/`。
